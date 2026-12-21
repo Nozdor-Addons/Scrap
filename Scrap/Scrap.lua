@@ -97,8 +97,23 @@ function Scrap:IsLocked(bag, slot)
 	return select(3, GetContainerItemInfo(bag, slot))
 end
 
+-- сумки персонажа: рюкзак, 4 сумки и сумка для реагентов (NOZDOR), если клиент её знает
+local function GetBagIDs()
+	if GetEquippedBagIDs then
+		return GetEquippedBagIDs()
+	end
+	local bags = {}
+	for bag = BACKPACK_CONTAINER, NUM_BAG_FRAMES do
+		bags[#bags + 1] = bag
+	end
+	return bags
+end
+
 function Scrap:IterateJunk()
-	local bagNumSlots, bag, slot = GetContainerNumSlots(BACKPACK_CONTAINER), BACKPACK_CONTAINER, 0
+	local bags = GetBagIDs()
+	local index = 1
+	local bag, slot = bags[index], 0
+	local bagNumSlots = GetContainerNumSlots(bag)
 	local match, itemID
 	
 	return function()
@@ -107,8 +122,9 @@ function Scrap:IterateJunk()
 		while not match do
 			if slot < bagNumSlots then
 				slot = slot + 1
-			elseif bag < NUM_BAG_FRAMES then
-				bag = bag + 1
+			elseif index < #bags then
+				index = index + 1
+				bag = bags[index]
 				bagNumSlots = GetContainerNumSlots(bag)
 				slot = 1
 			else
