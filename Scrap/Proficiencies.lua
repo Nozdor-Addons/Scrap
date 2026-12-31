@@ -28,6 +28,9 @@ elseif Class == 'WARLOCK' then
 elseif Class == 'DEMONHUNTER' then
 	Unusable = {'Mail', 'Plate', 'Shields', 'Librams', 'Idols', 'Totems', 'Sigils', 'Two-Handed Axes', 'One-Handed Maces',
 	'Two-Handed Maces', 'Polearms', 'Two-Handed Swords', 'Staves', 'Bows', 'Guns', 'Thrown', 'Crossbows', 'Wands'}
+elseif Class == 'MONK' then
+	Unusable = {'Mail', 'Plate', 'Shields', 'Librams', 'Idols', 'Totems', 'Sigils', 'Two-Handed Axes', 'Two-Handed Maces',
+	'Two-Handed Swords', 'Daggers', 'Bows', 'Guns', 'Thrown', 'Crossbows', 'Wands'}
 elseif Class == 'WARRIOR' then
 	Unusable = {'Librams', 'Idols', 'Totems', 'Sigils', 'Wands'}
 end
